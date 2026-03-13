@@ -1,0 +1,37 @@
+{
+  "name": "pi-sandbox-extension",
+  "version": "1.0.0",
+  "description": "Pi 安全沙盒扩展 - 严格限制操作范围，高危操作人工确认",
+  "main": "sandbox.ts",
+  "types": "sandbox.ts",
+  "keywords": [
+    "pi",
+    "pi-extension",
+    "sandbox",
+    "security",
+    "ai-agent",
+    "coding-agent"
+  ],
+  "author": "bugeshan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bugeshan/pi-sandbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bugeshan/pi-sandbox/issues"
+  },
+  "homepage": "https://github.com/bugeshan/pi-sandbox#readme",
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": ">=1.0.0"
+  },
+  "files": [
+    "sandbox.ts",
+    "sandbox-config.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bash test-sandbox.sh"
+  }
+}

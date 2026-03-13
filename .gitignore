@@ -1,0 +1,23 @@
+# 依赖和生成的文件
+node_modules/
+*.log
+*.tsbuildinfo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 测试生成的文件
+test-output/
+coverage/
+
+# 本地配置（不要提交到git）
+.pi/sandbox-config.json
+!sandbox-config.example.json

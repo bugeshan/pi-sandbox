@@ -1,0 +1,51 @@
+{
+	"$schema": "./sandbox-config-schema.json",
+	"_comment": "Pi 安全沙盒扩展配置文件",
+
+	"allowedPaths": [
+		"./"
+	],
+
+	"protectedPaths": [
+		".env",
+		".env.local",
+		".env.production",
+		".git/",
+		".gitignore",
+		"node_modules/",
+		"package-lock.json",
+		"yarn.lock",
+		"pnpm-lock.yaml",
+		"*.secret",
+		"*.key",
+		"*.pem"
+	],
+
+	"dangerousPatterns": [
+		"\\brm\\s+(-[rf]+|--recursive)",
+		"\\bsudo\\s",
+		"\\b(su|su\\s+-)\\b",
+		"\\bchmod\\s+.*777",
+		"\\bchown\\s+",
+		"\\bdd\\s+if=",
+		"\\bmkfs\\.",
+		"\\b(fdisk|parted)\\s",
+		"\\bcurl\\s+.*\\|\\s*(sh|bash)",
+		"\\bwget\\s+.*\\|\\s*(sh|bash)",
+		"\\bgit\\s+push\\s+.*--force",
+		"\\bgit\\s+reset\\s+.*--hard",
+		"\\bgit\\s+clean\\s+.*-fd",
+		"\\bnpm\\s+(i|install)\\s+-g",
+		"\\byarn\\s+global\\s+add",
+		"\\bpnpm\\s+add\\s+-g"
+	],
+
+	"blockedCommands": [
+		"\\brm\\s+(-rf\\s+|\\s+.*\\/\\s*\\*\\s*)\\/\\s*$",
+		"\\bdd\\s+if=.*of=\\/dev\\/(sd|hd|disk|sda|sdb|hda|hdb)",
+		">:\\s*\\/dev\\/(sd|hd|disk|sda|sdb)"
+	],
+
+	"nonInteractiveMode": "block",
+	"enableAuditLog": true
+}
